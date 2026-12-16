@@ -574,6 +574,7 @@ _SOURCE_SERVER_NOTIFICATION_METHODS = frozenset(
         "thread/realtime/transcript/delta",
         "thread/realtime/transcript/done",
         "thread/reverted",
+        "thread/sample/textDelta",
         "thread/search/partial",
         "thread/section/changed",
         "thread/settings/updated",

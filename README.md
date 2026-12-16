@@ -153,10 +153,10 @@ original inputs; do not create a replacement project or blindly retry.
 
 ### Protocol maintenance checks
 
-Run `python -B -m pytest tests -q`. The schema manifests are pinned to the
-Windows x64 npm CLI `@openai/codex` **0.163.0**, generated with
-`codex app-server generate-json-schema`; project-import schemas additionally
-use `--experimental`. See [schema provenance](docs/protocol-schema-baseline.md).
+Set `CODEX_APP_RUNTIME_CLI_PATH` to the absolute path of a native executable
+listed in the [App Server schema baseline](docs/protocol-schema-baseline.md).
+Run `python -B -m pytest tests -q` to verify the standard and experimental
+project-import schema pins alongside the client tests.
 The project-import tests exercise the CLI parser and client through a local
 WebSocket fixture: initialization, experimental capability, membership
 notifications, JSON result, explicit same-key replay, server rejection,

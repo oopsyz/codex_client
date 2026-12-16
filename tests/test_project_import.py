@@ -21,7 +21,7 @@ from app_server_schema import generate_schema
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/codex-ws-client/scripts"))
 import codex_ws_client as client
 
-# Codex Desktop 0.171.0-alpha.13.2 (Windows x64), experimental schema.
+# The pinned Windows runtimes share these experimental schemas.
 IMPORT_SCHEMA_MANIFEST = {
     "ProjectImportParams.json": "c26f8dd7b44d8a2881100c5f04b39328da71fca9b251b32f2e3fc830c6fe46c9",
     "ProjectImportResponse.json": "9c507a75a06df39c0b9ac6d96ea2a5b104ad536e3cd78bb293f4394993759950",
@@ -58,7 +58,7 @@ class ProjectImportEndToEndTests(unittest.IsolatedAsyncioTestCase):
             code = await asyncio.wait_for(client.run_client(args), timeout=5)
         return code, stdout.getvalue(), stderr.getvalue()
 
-    def test_exact_desktop_import_schema_pins(self):
+    def test_exact_import_schema_pins(self):
         for name, expected in IMPORT_SCHEMA_MANIFEST.items():
             encoded = json.dumps(self.schemas[name], sort_keys=True, separators=(",", ":")).encode()
             self.assertEqual(hashlib.sha256(encoded).hexdigest(), expected, name)

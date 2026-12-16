@@ -69,26 +69,68 @@ from codex_ws_client import (  # noqa: E402
 )
 import codex_ws_client as client_module  # noqa: E402
 
-# Codex Desktop 0.171.0-alpha.13.2 (Windows x64), standard schema.
+# Stable Codex 0.177.1 (Windows x64), standard schema.
 # See docs/protocol-schema-baseline.md for provenance and hash normalization.
 SCHEMA_MANIFEST = {
   "ClientNotification.json": "4446a1ae8626aa55d812836bfc2dae24213500d87c4759af2698f6199ea5b59f",
-  "ClientRequest.json": "233dbf14d5064d7b749247d3770af44e2c82a9e249684c2444c5e90600fc6fc9",
+  "ClientRequest.json": "b4d0038824db428fed24b4f67dca5f90fd7c0ceeff2cd6728bf145608884c63d",
   "JSONRPCError.json": "8835db6c4ada12ec628613fe2f571edc2c8fb55fc31bac706085e25ad1a08c0e",
-  "ServerNotification.json": "e3ab33ab663d9777847e82ee848811010e15aec378ccecd11874e840b5df5b8e",
-  "ServerRequest.json": "ab60b94815a1e10782d39e75ebb1425bc2cb0b22bbc800fa397452bfa5cb85ef",
+  "ServerNotification.json": "5a3db48f96e3cedc7d520fb4c6f023a0ac508e70bdc7ad8d65042d936d100f19",
+  "ServerRequest.json": "04e94addcdd37df5166f6d1d925a12afb2eceff37cc7f61f4184f06a90e1212a",
   "v2/ThreadListParams.json": "9aed7277dac34b9ede64ce82105c83a25ca11c051b40a9ccf9183f5ef4753e05",
-  "v2/ThreadListResponse.json": "4936215c5c03c66971d29ef88c5367be9c01917ed62154d12d9b4cb8049c0635",
+  "v2/ThreadListResponse.json": "c1d083cb4d25b3795555fa8a0360d6eecd05d5dc19e449c954243a94c0702f96",
   "v2/ThreadReadParams.json": "034ae7f41fe195edb1010ab8927ac4215caacabbf24f15da96170f604aacb901",
-  "v2/ThreadReadResponse.json": "4d320d9a805b8088f7b95630e31c4afd327cc84df5630decb20da72e9c14e7bf",
-  "v2/ThreadResumeParams.json": "a6950f4de2e77dad09308f49342b4d399ac4713b3c8fc5f855caf9c606b98c13",
-  "v2/ThreadResumeResponse.json": "d2927e9bd01d4468d01338ea032e4ebb8888ce184d8fa66bd146cdcb0b5966c4",
-  "v2/ThreadStartParams.json": "b8ad6ed976c6e0f5169f486ce591971a86595fb89fab1745c6fc1c9983781b24",
-  "v2/ThreadStartResponse.json": "b462072b1d6c7d95e4cd52afea88d09fa31a48da025b29fa238cdc1df8c2e034",
-  "v2/TurnStartParams.json": "66083d09a3ab26272667732f9d1ce67b924b5f5b015c03bdc9153b53fd9ce73d",
-  "v2/TurnStartResponse.json": "02e0665e1d380f415bb2e4806e7e75e3b3260d2e05ab9d98c7f538f178d6ab69",
+  "v2/ThreadReadResponse.json": "cc67e8a48a2335e560764dab5ae18b99d2af5617511b4497765917c93a223b2e",
+  "v2/ThreadResumeParams.json": "f27012c78f7b67f57faba67d228ce9c407034dce2e2baa6ba18c0f4d1d7c1970",
+  "v2/ThreadResumeResponse.json": "461a5a576c29582cdb0ca37e8a645ee23840da3a838a6283746fb9cba95e7ded",
+  "v2/ThreadStartParams.json": "d902467861f14ae3325afbdecc7bf102730af5fd6ef23d7f5920f1f3c8c62a0d",
+  "v2/ThreadStartResponse.json": "cf5655bfa926a4a660e049e90989c7246519886ec0c4e10af7b5e15b7358a4da",
+  "v2/TurnStartParams.json": "e365fe0307f517bc36de16b21351f46a2ac532e7a37ec70e1509c107d9917526",
+  "v2/TurnStartResponse.json": "c8cf8161c92e6aeced673035c5ac1bc4d849a3a5f349bd9a3d69e45f6724eac2",
   "v2/TurnSteerParams.json": "417b6b46b44b7ec5f48bd02b34737b3f451b4662ad5e08110dab919a2d635c23",
   "v2/TurnSteerResponse.json": "c0cee0b0c57af980fe2727679fbf2d3110ba28e8c9328f40d402fcc44ecb87bf"
+}
+
+SCHEMA_0174_OVERRIDES = {
+    "ClientRequest.json": "2c8bfb9b835ba529a1aa7c790f70c7f207820b3405318acfab663a2cab055942",
+    "ServerNotification.json": "272355b355f7cf37b73d5f393a37b0b645478ec5de87a8fbf351f49c978b4bf1",
+    "ServerRequest.json": "388af2dbc5eb8c1fc275d0f420578359a4fb101ba9d0d958ca1f628c256f46f9",
+    "v2/ThreadListResponse.json": "81eafa8f382bcf88f219bccffc272c813793f8b7805646a9649d4ebce06a65bd",
+    "v2/ThreadReadResponse.json": "6e0131d8cb6bad1fd0b76b86c2ffe0134b81f3d763d1b03251cf24b4d53ad6bd",
+    "v2/ThreadResumeParams.json": "a6950f4de2e77dad09308f49342b4d399ac4713b3c8fc5f855caf9c606b98c13",
+    "v2/ThreadResumeResponse.json": "031609bc96fa822e742c2761cd8250daabc3d1473d8bb9b4afc52ea1727d22e2",
+    "v2/ThreadStartParams.json": "b8ad6ed976c6e0f5169f486ce591971a86595fb89fab1745c6fc1c9983781b24",
+    "v2/ThreadStartResponse.json": "033606e7d469fafae937f5582a56dfb77d9af161471d78c527ee9a7240c89635",
+    "v2/TurnStartParams.json": "66083d09a3ab26272667732f9d1ce67b924b5f5b015c03bdc9153b53fd9ce73d",
+    "v2/TurnStartResponse.json": "d6bb3c5b0fea68efda038f9c462eca147b2046b475a9b8590e3862ca71c5828e",
+}
+
+SCHEMA_0171_OVERRIDES = {
+    "ClientRequest.json": "233dbf14d5064d7b749247d3770af44e2c82a9e249684c2444c5e90600fc6fc9",
+    "ServerNotification.json": "e3ab33ab663d9777847e82ee848811010e15aec378ccecd11874e840b5df5b8e",
+    "ServerRequest.json": "ab60b94815a1e10782d39e75ebb1425bc2cb0b22bbc800fa397452bfa5cb85ef",
+    "v2/ThreadListResponse.json": "4936215c5c03c66971d29ef88c5367be9c01917ed62154d12d9b4cb8049c0635",
+    "v2/ThreadReadResponse.json": "4d320d9a805b8088f7b95630e31c4afd327cc84df5630decb20da72e9c14e7bf",
+    "v2/ThreadResumeResponse.json": "d2927e9bd01d4468d01338ea032e4ebb8888ce184d8fa66bd146cdcb0b5966c4",
+    "v2/ThreadStartResponse.json": "b462072b1d6c7d95e4cd52afea88d09fa31a48da025b29fa238cdc1df8c2e034",
+    "v2/TurnStartResponse.json": "02e0665e1d380f415bb2e4806e7e75e3b3260d2e05ab9d98c7f538f178d6ab69",
+}
+
+SCHEMA_DESKTOP_OVERRIDES = {
+    "ServerNotification.json": "0c7295abbfd93f36bd94685bf7378e5b64f0f1adac7503f3a1fd9ea45b3bf066",
+    "v2/ThreadListResponse.json": "12436f5e372d99c5c4f90f064eed624edb3514a1ea2acbc113025efd3738e0e8",
+    "v2/ThreadReadResponse.json": "6f506cfc53f55e30c0e8d43ce81577c9657dfabc398829eb12680a4e5f4cf5d6",
+    "v2/ThreadResumeResponse.json": "71ee77c08812c12ceccc4dc4ace12485982666d04f1ab7540817ded5ad9bb7ff",
+    "v2/ThreadStartResponse.json": "5a003a1e8a3ecd382bbdc5328b823a46872aa5b238c4fe42e5e995bfe13ea247",
+    "v2/TurnStartResponse.json": "1aa2541a8c1dd00e2656c129832d1196d5f54577b380954b15ecbab6b4e6633c",
+}
+
+SCHEMA_OVERRIDES_BY_RUNTIME = {
+    "codex-cli 0.171.0-alpha.13.2": {**SCHEMA_0174_OVERRIDES, **SCHEMA_0171_OVERRIDES},
+    "codex-cli 0.174.0": SCHEMA_0174_OVERRIDES,
+    "codex-cli 0.174.0-alpha.17": SCHEMA_0174_OVERRIDES,
+    "codex-cli 0.177.1": {},
+    "codex-cli 0.178.0-alpha.5": SCHEMA_DESKTOP_OVERRIDES,
 }
 
 
@@ -2043,18 +2085,19 @@ class ProtocolClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["commentary"], "progress")
         self.assertEqual([item["id"] for item in result["messages"]], ["commentary", "final"])
 
-    def test_generated_schema_manifest_matches_desktop_runtime(self) -> None:
+    def test_generated_schema_manifest_matches_pinned_runtime(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             schema_dir = Path(tmpdir)
-            generate_schema(schema_dir)
-            for rel_path, expected_hash in SCHEMA_MANIFEST.items():
+            version = generate_schema(schema_dir)
+            manifest = {**SCHEMA_MANIFEST, **SCHEMA_OVERRIDES_BY_RUNTIME[version]}
+            for rel_path, expected_hash in manifest.items():
                 self.assertEqual(_hash_schema(schema_dir / rel_path), expected_hash, rel_path)
             notifications = json.loads((schema_dir / "ServerNotification.json").read_bytes())
             methods = {variant["properties"]["method"]["enum"][0] for variant in notifications["oneOf"]}
             recognized = BoundedClientProfile("ws://offline.invalid").known_notification_methods
-            self.assertEqual(methods - recognized, set(), "unrecognized Desktop notifications")
+            self.assertEqual(methods - recognized, set(), "unrecognized App Server notifications")
 
-    def test_schema_payloads_validate_against_desktop_runtime(self) -> None:
+    def test_schema_payloads_validate_against_pinned_runtime(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             schema_dir = Path(tmpdir)
             generate_schema(schema_dir)
